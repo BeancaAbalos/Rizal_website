@@ -173,7 +173,118 @@
     .page-hero p { color: #5c4a34; max-width: 720px; margin: 16px auto 0; }
     .site-footer { background-color: #1e1915; color: #d9cdbc; padding: 56px 0 32px; margin-top: 60px; }
     .footer-flex { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 32px; align-items: center; }
-    @media (max-width: 860px) { .container { padding: 0 24px; } .hero-text h2 { font-size: 2.4rem; } .analysis-grid { grid-template-columns: 1fr; } .event-item { flex-direction: column; } .event-image { width: 100%; height: 160px; } .latest-grid { grid-template-columns: 1fr; } .contributors-section { padding: 32px 24px; } }
+    
+    /* Biography specific styles */
+    .bio-showcase {
+      background: white;
+      border-radius: 48px;
+      margin: 48px 0;
+      box-shadow: var(--shadow-md);
+      border: 1px solid var(--warm-gray);
+      overflow: hidden;
+    }
+    .bio-header {
+      background: linear-gradient(105deg, #fef3e8 0%, #fff7f0 100%);
+      padding: 48px 48px 32px;
+      text-align: center;
+    }
+    .bio-header h2 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2.8rem;
+      color: var(--espresso);
+      margin-bottom: 16px;
+    }
+    .bio-intro {
+      max-width: 800px;
+      margin: 0 auto 20px;
+      font-size: 1.1rem;
+      line-height: 1.6;
+      color: #4d3e2e;
+    }
+    .bio-grid-details {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 28px;
+      padding: 40px 48px;
+      background: white;
+    }
+    .bio-detail-card {
+      background: var(--bone);
+      border-radius: 28px;
+      padding: 24px;
+      transition: 0.2s;
+    }
+    .bio-detail-card i {
+      font-size: 2rem;
+      color: var(--rust);
+      margin-bottom: 16px;
+    }
+    .bio-detail-card h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.7rem;
+      margin-bottom: 12px;
+      color: var(--espresso);
+    }
+    .bio-detail-card p, .bio-detail-card ul {
+      color: #4e3f2e;
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+    .bio-detail-card ul {
+      padding-left: 20px;
+      margin-top: 8px;
+    }
+    .family-tree {
+      background: #fefaf3;
+      border-radius: 28px;
+      padding: 32px;
+      margin: 24px 48px 48px;
+      border: 1px solid #f0e3d6;
+    }
+    .family-tree h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.8rem;
+      color: var(--espresso);
+      margin-bottom: 20px;
+      text-align: center;
+    }
+    .family-names {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 28px;
+    }
+    .family-names span {
+      background: white;
+      padding: 12px 24px;
+      border-radius: 60px;
+      font-weight: 500;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+      border: 1px solid #e4d9cc;
+      color: #2c2418;
+    }
+    .milestone-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+      margin: 40px 0 32px;
+      padding: 0 20px;
+    }
+    .milestone-item {
+      background: #fefbf7;
+      border-radius: 28px;
+      padding: 24px;
+      text-align: center;
+      border: 1px solid #eee3d6;
+    }
+    .milestone-year {
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--rust);
+      font-family: monospace;
+      margin-bottom: 8px;
+    }
+    @media (max-width: 860px) { .container { padding: 0 24px; } .hero-text h2 { font-size: 2.4rem; } .analysis-grid { grid-template-columns: 1fr; } .event-item { flex-direction: column; } .event-image { width: 100%; height: 160px; } .latest-grid { grid-template-columns: 1fr; } .contributors-section { padding: 32px 24px; } .bio-header { padding: 32px 24px; } .bio-grid-details { padding: 24px; } .family-tree { margin: 24px; } }
   </style>
 </head>
 <body>
@@ -184,6 +295,7 @@
     <ul class="nav-links">
       <li><a data-page="home" class="nav-link active-page">Home</a></li>
       <li><a data-page="life" class="nav-link">Life & Times</a></li>
+      <li><a data-page="biography" class="nav-link">Biography</a></li>
       <li><a data-page="writings" class="nav-link">Writings</a></li>
       <li><a data-page="analysis" class="nav-link">Analysis</a></li>
       <li><a data-page="legacy" class="nav-link">Legacy</a></li>
@@ -193,15 +305,14 @@
   </div>
 </header>
 
-<!-- HOME SECTION with floating image using provided "rizal-5.jpg" -->
+<!-- HOME SECTION (unchanged) -->
 <section id="page-home" class="page-section active-section">
   <div class="hero"><div class="container hero-grid"><div class="hero-text"><div class="hero-eyebrow">Prophet of Philippine Freedom</div><h2>José Rizal: The revolutionary through ink and intellect</h2><p>Ophthalmologist, novelist, polyglot, and national hero. Explore the enduring life, masterpieces Noli Me Tangere & El Filibusterismo, and the radical ideas that shaped a nation.</p><div class="hero-stats"><div class="stat-item"><span class="stat-number">150+</span><br>Literary works</div><div class="stat-item"><span class="stat-number">22+</span><br>Languages</div><div class="stat-item"><span class="stat-number">Dec 30, 1896</span><br>Martyrdom</div></div></div><div class="floating-image-card"><img src="images/rizal-1.png" alt="José Rizal" class="single-rizal-image" onerror="this.src='https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Jose_rizal_01.jpg/500px-Jose_rizal_01.jpg'"></div></div></div>
   
   <div class="container">
-    <!-- National Hero Deep Explanation Card -->
     <div style="background: linear-gradient(125deg, #fff7ef, #fffcf5); border-radius: 40px; padding: 36px 42px; margin: 32px 0 48px; border: 1px solid var(--warm-gray); box-shadow: var(--shadow-md);">
       <div style="display: flex; gap: 16px; align-items: center; margin-bottom: 20px;"><i class="fas fa-crown" style="font-size: 2.8rem; color: var(--rust);"></i><h2 style="font-family: 'Cormorant Garamond', serif; font-size: 2.2rem;">Why Rizal is the Foremost National Hero</h2></div>
-      <p style="margin-bottom: 18px; font-size: 1.05rem; line-height: 1.6;">On December 30, 1896, José Rizal was executed by the Spanish colonial government at Bagumbayan (now Luneta Park). His martyrdom ignited the Philippine Revolution. Although other heroes like Andrés Bonifacio fought with arms, Rizal was proclaimed the <strong>foremost national hero</strong> because his writings became the ideological blueprint for independence. His novels <em>Noli Me Tangere</em> and <em>El Filibusterismo</em> exposed centuries of colonial injustice and religious hypocrisy, awakening the Filipino identity. <strong>Rizal Law (RA 1425)</strong> mandates the teaching of his life, works, and writings in all Philippine schools, ensuring his legacy transcends generations. Beyond the archipelago, <strong>global monuments</strong> in Madrid, Tokyo, San Diego, and UNESCO's recognition of his literary genius affirm his universal impact. National shrines in Calamba, Dapitan, Fort Santiago, and Luneta Park preserve his memory as the hero who chose pen over sword, yet died for the nation’s freedom. Rizal didn't just write about freedom — he gave the Filipino people permission to imagine a nation.</p>
+      <p style="margin-bottom: 18px; font-size: 1.05rem; line-height: 1.6;">On December 30, 1896, José Rizal was executed by the Spanish colonial government at Bagumbayan (now Luneta Park). His martyrdom ignited the Philippine Revolution. Although other heroes like Andrés Bonifacio fought with arms, Rizal was proclaimed the <strong>foremost national hero</strong> because his writings became the ideological blueprint for independence. His novels <em>Noli Me Tangere</em> and <em>El Filibusterismo</em> exposed centuries of colonial injustice and religious hypocrisy, awakening the Filipino identity. <strong>Rizal Law (RA 1425)</strong> mandates the teaching of his life, works, and writings in all Philippine schools, ensuring his legacy transcends generations. Beyond the archipelago, <strong>global monuments</strong> in Madrid, Tokyo, San Diego, and UNESCO's recognition of his literary genius affirm his universal impact. National shrines in Calamba, Dapitan, Fort Santiago, and Luneta Park preserve his memory as the hero who chose pen over sword, yet died for the nation's freedom. Rizal didn't just write about freedom — he gave the Filipino people permission to imagine a nation.</p>
       <div style="display: flex; gap: 24px; flex-wrap: wrap; margin-top: 24px;"><span style="background: var(--bone); padding: 6px 16px; border-radius: 60px;"><i class="fas fa-gavel"></i> Rizal Law (RA 1425)</span><span style="background: var(--bone); padding: 6px 16px; border-radius: 60px;"><i class="fas fa-globe-americas"></i> Monuments on 4 continents</span><span style="background: var(--bone); padding: 6px 16px; border-radius: 60px;"><i class="fas fa-landmark"></i> 4 national shrines</span></div>
     </div>
     
@@ -213,16 +324,16 @@
     </div>
 
     <div class="latest-grid">
-      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-park.png');"></div><div class="post-content"><div class="post-category">Legacy</div><div class="post-title">A Visitor’s Guide to Rizal Park</div><div class="post-meta">by Aida Bautista • December 2, 2025</div><div class="post-excerpt">What to see, do, and experience in Manila's historic green sanctuary dedicated to the national hero.</div><a class="read-link">Read More →</a></div></div>
-      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-friends.png');"></div><div class="post-content"><div class="post-category">People</div><div class="post-title">Rizal’s Friends and Associates</div><div class="post-meta">by Aida Bautista • December 11, 2025</div><div class="post-excerpt">Rivals, allies, and the circle that shaped his journey — from Blumentritt to Del Pilar.</div><a class="read-link">Read More →</a></div></div>
+      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-park.png');"></div><div class="post-content"><div class="post-category">Legacy</div><div class="post-title">A Visitor's Guide to Rizal Park</div><div class="post-meta">by Aida Bautista • December 2, 2025</div><div class="post-excerpt">What to see, do, and experience in Manila's historic green sanctuary dedicated to the national hero.</div><a class="read-link">Read More →</a></div></div>
+      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-friends.png');"></div><div class="post-content"><div class="post-category">People</div><div class="post-title">Rizal's Friends and Associates</div><div class="post-meta">by Aida Bautista • December 11, 2025</div><div class="post-excerpt">Rivals, allies, and the circle that shaped his journey — from Blumentritt to Del Pilar.</div><a class="read-link">Read More →</a></div></div>
       <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-comparizon.png');"></div><div class="post-content"><div class="post-category">Works</div><div class="post-title">Comparison of Noli Me Tangere and El Filibusterismo</div><div class="post-meta">by Jose Del Castillo • December 1, 2025</div><div class="post-excerpt">Side-by-side analysis of Rizal's two masterpieces: themes, characters, and revolutionary impact.</div><a class="read-link">Read More →</a></div></div>
       <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-exile.png');"></div><div class="post-content"><div class="post-category">Life</div><div class="post-title">Rizal in Dapitan: Exile, Achievements, and Impact</div><div class="post-meta">by Jose Del Castillo • December 5, 2025</div><div class="post-excerpt">How four years of exile became a laboratory of nation-building — school, hospital, and scientific discoveries.</div><a class="read-link">Read More →</a></div></div>
-      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-reform.png');"></div><div class="post-content"><div class="post-category">Legacy</div><div class="post-title">Rizal’s Reforms and Resistance: How a Nation Awakened</div><div class="post-meta">by Aida Bautista • December 3, 2025</div><div class="post-excerpt">The intellectual roots of Philippine nationalism and the power of peaceful reform.</div><a class="read-link">Read More →</a></div></div>
-      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-name.png');"></div><div class="post-content"><div class="post-category">Life</div><div class="post-title">Jose Rizal’s Full Name: What It Reveals About His Identity</div><div class="post-meta">by Lean Liwanag • December 10, 2025</div><div class="post-excerpt">The meaning behind Mercado, Rizal, Alonso, Realonda — and his hidden heritage.</div><a class="read-link">Read More →</a></div></div>
+      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-reform.png');"></div><div class="post-content"><div class="post-category">Legacy</div><div class="post-title">Rizal's Reforms and Resistance: How a Nation Awakened</div><div class="post-meta">by Aida Bautista • December 3, 2025</div><div class="post-excerpt">The intellectual roots of Philippine nationalism and the power of peaceful reform.</div><a class="read-link">Read More →</a></div></div>
+      <div class="post-card"><div class="post-img" style="background-image: url('images/rizal-name.png');"></div><div class="post-content"><div class="post-category">Life</div><div class="post-title">Jose Rizal's Full Name: What It Reveals About His Identity</div><div class="post-meta">by Lean Liwanag • December 10, 2025</div><div class="post-excerpt">The meaning behind Mercado, Rizal, Alonso, Realonda — and his hidden heritage.</div><a class="read-link">Read More →</a></div></div>
     </div>
     
     <div style="display: flex; flex-wrap: wrap; gap: 32px; margin: 48px 0;">
-      <div style="flex: 2;"><div class="trending-sidebar"><h3>Trending Now</h3><ul class="trend-list"><li><a>Why Rizal Is Our National Hero</a><span class="trend-date">Dec 2, 2025</span></li><li><a>El Filibusterismo: Full Summary</a><span class="trend-date">Dec 1, 2025</span></li><li><a>Doña Teodora’s Imprisonment and Its Impact</a><span class="trend-date">Nov 28, 2025</span></li><li><a>Leonor Rivera: The Woman Behind Maria Clara</a><span class="trend-date">Nov 27, 2025</span></li><li><a>Rizal’s Education in Manila and Ateneo Years</a><span class="trend-date">Nov 25, 2025</span></li></ul></div></div>
+      <div style="flex: 2;"><div class="trending-sidebar"><h3>Trending Now</h3><ul class="trend-list"><li><a>Why Rizal Is Our National Hero</a><span class="trend-date">Dec 2, 2025</span></li><li><a>El Filibusterismo: Full Summary</a><span class="trend-date">Dec 1, 2025</span></li><li><a>Doña Teodora's Imprisonment and Its Impact</a><span class="trend-date">Nov 28, 2025</span></li><li><a>Leonor Rivera: The Woman Behind Maria Clara</a><span class="trend-date">Nov 27, 2025</span></li><li><a>Rizal's Education in Manila and Ateneo Years</a><span class="trend-date">Nov 25, 2025</span></li></ul></div></div>
       <div style="flex: 1;"><div class="trending-sidebar"><h3>Most Popular</h3><ul class="trend-list"><li><a>Early Life and Education of Jose Rizal</a></li><li><a>Noli Me Tangere: Long-Form Analysis</a></li><li><a>El Filibusterismo: Long-Form Analysis</a></li><li><a>What Is the Rizal Law?</a></li></ul></div></div>
     </div>
 
@@ -232,20 +343,12 @@
       <div class="influence-card"><i class="fas fa-hand-sparkles"></i><h3>Peaceful Reform Philosophy</h3><p>Unlike Bonifacio, Rizal championed civic awakening and institutional change, believing that true revolution begins in the mind.</p></div>
     </div>
 
-    <!-- Contributors Section with Updated Roles and Specified Images -->
     <div class="contributors-section">
       <div class="contributors-header"><h3>Meet the Contributors</h3><p>Scholars, historians, and digital storytellers united to preserve Rizal's enduring legacy.</p></div>
       <div class="team-grid">
-        <!-- Project Leader / Designer: Beanca A. Bahin -->
         <div class="team-card"><img src="images/Project_Manager.png" alt="Beanca A. Bahin" class="avatar-img" onerror="this.src='https://randomuser.me/api/portraits/women/68.jpg'"><div class="team-name">Beanca A. Bahin</div><div class="team-role">Project Leader / Designer</div><div class="team-bio">Responsible for managing the overall project and ensuring that the design of the website is visually clear. Oversees team coordination and delivers a cohesive user-centered interface.</div></div>
-        
-        <!-- Web Developer: Jimboy Lludar -->
         <div class="team-card"><img src="images/Web_Developer.png" alt="Jimboy Lludar" class="avatar-img" onerror="this.src='https://randomuser.me/api/portraits/men/32.jpg'"><div class="team-name">Jimboy Lludar</div><div class="team-role">Web Developer</div><div class="team-bio">Handled the coding and technical development to ensure that the system functions properly and runs smoothly. Implements front-end architecture and performance optimization.</div></div>
-        
-        <!-- Project Architect: Rheynard Solayao -->
         <div class="team-card"><img src="images/Project_Archetict.png" alt="Rheynard Solayao" class="avatar-img" onerror="this.src='https://randomuser.me/api/portraits/men/45.jpg'"><div class="team-name">Rheynard Solayao</div><div class="team-role">Project Architect</div><div class="team-bio">Planned the structure and layout of the website content to provide a good user experience. Designs information flow, navigation systems, and content hierarchy.</div></div>
-        
-        <!-- Content Analyst: Jay-ar Urbeso -->
         <div class="team-card"><img src="images/Content_Analyst.png" alt="Jay-ar Urbeso" class="avatar-img" onerror="this.src='https://randomuser.me/api/portraits/men/28.jpg'"><div class="team-name">Jay-ar Urbeso</div><div class="team-role">Content Analyst</div><div class="team-bio">Responsible for gathering, verifying, and organizing content and contributions. Ensures historical accuracy, metadata consistency, and scholarly integrity.</div></div>
       </div>
       <div style="margin-top: 36px; text-align: center; font-size: 0.85rem; padding-top: 16px; border-top: 1px solid #e2d7cb; color: #7f6b54;"><i class="fas fa-heart" style="color: var(--rust);"></i> A collaborative heritage initiative — supported by the National Commission for Culture and the Arts.</div>
@@ -253,34 +356,94 @@
   </div>
 </section>
 
-<!-- LIFE & TIMES with provided event images -->
-<section id="page-life" class="page-section"><div class="page-hero"><div class="container"><h1>Life & Times of José Rizal</h1><p>A chronological journey through the hero’s childhood, European enlightenment, exile, and martyrdom.</p></div></div><div class="container"><div class="timeline-section"><div class="timeline-grid"><div class="timeline-era"><div class="era-header"><span class="era-title">Formative Roots</span><span class="era-years">1861–1881</span></div><div class="event-list"><div class="event-item"><div class="event-year">1861</div><div class="event-detail"><h3>Birth in Calamba, Laguna</h3><p>On June 19, 1861, José Protasio Rizal Mercado y Alonso Realonda was born to Francisco Mercado and Teodora Alonso. The seventh of eleven children.</p></div><img class="event-image" src="images/rizal-laguna.png" alt="Rizal family"></div><div class="event-item"><div class="event-year">1872</div><div class="event-detail"><h3>Gomburza Execution – Awakening of Nationalism</h3><p>The martyrdom of Fathers Gomez, Burgos, and Zamora deeply affected Rizal. His brother Paciano had been a student of Burgos. This event ignited his sense of injustice.</p></div><img class="event-image" src="images/rizal-gomburza.png" alt="Gomburza"></div><div class="event-item"><div class="event-year">1879</div><div class="event-detail"><h3>To the Filipino Youth</h3><p>Rizal won first prize for his poem "A la juventud filipina," proclaiming the youth as the hope of the fatherland. "The youth is the hope of our future."</p></div><img class="event-image" src="images/rizal-youth.png" alt="To the Filipino Youth"></div></div></div><div class="timeline-era"><div class="era-header"><span class="era-title">European Odyssey</span><span class="era-years">1882–1887</span></div><div class="event-list"><div class="event-item"><div class="event-year">1882</div><div class="event-detail"><h3>Secret Departure to Europe</h3><p>Rizal left the Philippines under the name "Jose Mercado" to avoid family persecution, traveling to Spain to continue medical studies.</p></div><img class="event-image" src="images/rizal-europe.png" alt="Rizal Europe"></div><div class="event-item"><div class="event-year">1887</div><div class="event-detail"><h3>Noli Me Tangere Published in Berlin</h3><p>With the help of friend Maximo Viola, Rizal published his first novel, exposing colonial abuses. Banned immediately but smuggled into the Philippines.</p></div><img class="event-image" src="images/rizal-berlin.png" alt="Noli"></div></div></div><div class="timeline-era"><div class="era-header"><span class="era-title">Exile & Martyrdom</span><span class="era-years">1892–1896</span></div><div class="event-list"><div class="event-item"><div class="event-year">1892</div><div class="event-detail"><h3>Arrest & Deportation to Dapitan</h3><p>After founding La Liga Filipina, Spanish authorities arrested Rizal and exiled him to Dapitan, where he spent four years teaching, building, and discovering species.</p></div><img class="event-image" src="images/rizal-arest.png" alt="Dapitan"></div><div class="event-item"><div class="event-year">Dec 30, 1896</div><div class="event-detail"><h3>Execution at Bagumbayan</h3><p>After a sham trial, Rizal faced the firing squad at 7:03 AM. His death galvanized the Philippine Revolution, making him an enduring symbol of national sacrifice.</p></div><img class="event-image" src="images/rizal-execution.png" alt="Execution"></div></div></div></div></div></div></section>
+<!-- LIFE & TIMES unchanged -->
+<section id="page-life" class="page-section"><div class="page-hero"><div class="container"><h1>Life & Times of José Rizal</h1><p>A chronological journey through the hero's childhood, European enlightenment, exile, and martyrdom.</p></div></div><div class="container"><div class="timeline-section"><div class="timeline-grid"><div class="timeline-era"><div class="era-header"><span class="era-title">Formative Roots</span><span class="era-years">1861–1881</span></div><div class="event-list"><div class="event-item"><div class="event-year">1861</div><div class="event-detail"><h3>Birth in Calamba, Laguna</h3><p>On June 19, 1861, José Protasio Rizal Mercado y Alonso Realonda was born to Francisco Mercado and Teodora Alonso. The seventh of eleven children.</p></div><img class="event-image" src="images/rizal-laguna.png" alt="Rizal family"></div><div class="event-item"><div class="event-year">1872</div><div class="event-detail"><h3>Gomburza Execution – Awakening of Nationalism</h3><p>The martyrdom of Fathers Gomez, Burgos, and Zamora deeply affected Rizal. His brother Paciano had been a student of Burgos. This event ignited his sense of injustice.</p></div><img class="event-image" src="images/rizal-gomburza.png" alt="Gomburza"></div><div class="event-item"><div class="event-year">1879</div><div class="event-detail"><h3>To the Filipino Youth</h3><p>Rizal won first prize for his poem "A la juventud filipina," proclaiming the youth as the hope of the fatherland. "The youth is the hope of our future."</p></div><img class="event-image" src="images/rizal-youth.png" alt="To the Filipino Youth"></div></div></div><div class="timeline-era"><div class="era-header"><span class="era-title">European Odyssey</span><span class="era-years">1882–1887</span></div><div class="event-list"><div class="event-item"><div class="event-year">1882</div><div class="event-detail"><h3>Secret Departure to Europe</h3><p>Rizal left the Philippines under the name "Jose Mercado" to avoid family persecution, traveling to Spain to continue medical studies.</p></div><img class="event-image" src="images/rizal-europe.png" alt="Rizal Europe"></div><div class="event-item"><div class="event-year">1887</div><div class="event-detail"><h3>Noli Me Tangere Published in Berlin</h3><p>With the help of friend Maximo Viola, Rizal published his first novel, exposing colonial abuses. Banned immediately but smuggled into the Philippines.</p></div><img class="event-image" src="images/rizal-berlin.png" alt="Noli"></div></div></div><div class="timeline-era"><div class="era-header"><span class="era-title">Exile & Martyrdom</span><span class="era-years">1892–1896</span></div><div class="event-list"><div class="event-item"><div class="event-year">1892</div><div class="event-detail"><h3>Arrest & Deportation to Dapitan</h3><p>After founding La Liga Filipina, Spanish authorities arrested Rizal and exiled him to Dapitan, where he spent four years teaching, building, and discovering species.</p></div><img class="event-image" src="images/rizal-arest.png" alt="Dapitan"></div><div class="event-item"><div class="event-year">Dec 30, 1896</div><div class="event-detail"><h3>Execution at Bagumbayan</h3><p>After a sham trial, Rizal faced the firing squad at 7:03 AM. His death galvanized the Philippine Revolution, making him an enduring symbol of national sacrifice.</p></div><img class="event-image" src="images/rizal-execution.png" alt="Execution"></div></div></div></div></div></div></section>
 
-<!-- WRITINGS with provided images -->
+<!-- BIOGRAPHY (formerly Talambuhay) – Full English version -->
+<section id="page-biography" class="page-section">
+  <div class="page-hero">
+    <div class="container">
+      <h1>Biography of José Rizal</h1>
+      <p>The complete life story, family, education, and achievements of the Philippine national hero.</p>
+    </div>
+  </div>
+  <div class="container">
+    <div class="bio-showcase">
+      <div class="bio-header">
+        <h2>José Protasio Rizal Mercado y Alonso Realonda</h2>
+        <p class="bio-intro">Born on June 19, 1861, in Calamba, Laguna. The seventh of eleven children of Francisco Engracio Rizal Mercado y Alejandro and Teodora Morales Alonso y Quintos. He was a polymath: ophthalmologist, novelist, poet, sculptor, painter, and above all, the inspiration of the Philippine Revolution.</p>
+      </div>
+      <div class="bio-grid-details">
+        <div class="bio-detail-card"><i class="fas fa-baby"></i><h3>Early Life</h3><p>From childhood, Rizal displayed extraordinary intelligence. He learned to read and write at age 3. His mother, Teodora, was his first teacher. At a young age, he wrote the poem "To My Fellow Children" (Sa Aking mga Kabata) which promoted love for one's native language.</p></div>
+        <div class="bio-detail-card"><i class="fas fa-graduation-cap"></i><h3>Education</h3><p>Studied at Ateneo Municipal de Manila (1872–1877) and earned a Bachelor of Arts with highest honors. Continued medicine and philosophy at the University of Santo Tomas, then went to the Universidad Central de Madrid where he completed medicine and philosophy & letters.</p></div>
+        <div class="bio-detail-card"><i class="fas fa-feather-alt"></i><h3>Writing & Propaganda</h3><p>A member of the Propaganda Movement alongside Marcelo H. del Pilar and Graciano Lopez Jaena. Wrote for La Solidaridad and created Noli Me Tangere (1887) and El Filibusterismo (1891). His works openly condemned the abuses of the colonial government and clergy.</p></div>
+        <div class="bio-detail-card"><i class="fas fa-heart"></i><h3>Loves & Personal Life</h3><p>Known for his romances such as Segunda Katigbak, Leonor Rivera (the inspiration for Maria Clara), and Josephine Bracken. He was a patriotic gentleman who desired marriage but ultimately offered his heart to the nation.</p></div>
+      </div>
+
+      <div class="family-tree">
+        <h3><i class="fas fa-tree"></i> Ancestry & Family Roots</h3>
+        <div class="family-names">
+          <span>Francisco Mercado</span> <span>Teodora Alonso</span> <span>Paciano Rizal</span> <span>Saturnina Hidalgo</span> <span>Narcisa Rizal</span> <span>Olimpia Rizal</span> <span>Lucia Rodriguez</span> <span>Maria Rizal</span> <span>Jose Rizal</span> <span>Concepcion Rizal</span> <span>Josefa Rizal</span> <span>Trinidad Rizal</span> <span>Soledad Quintero</span>
+        </div>
+        <p style="margin-top: 24px; text-align: center; font-size:0.9rem">The family had Chinese, Tagalog, and Spanish bloodlines. The surname "Rizal" was adopted by Francisco Mercado in 1849 in compliance with a Spanish decree.</p>
+      </div>
+
+      <div class="bio-grid-details" style="padding-top:0;">
+        <div class="bio-detail-card"><i class="fas fa-map-marker-alt"></i><h3>Exile in Dapitan</h3><p>1892–1896: Exiled to Dapitan, Zamboanga del Norte. There he built a school, a hospital, and a water system. He discovered animal species (Draco rizali). He remained dedicated to public service even in exile.</p></div>
+        <div class="bio-detail-card"><i class="fas fa-gavel"></i><h3>Trial & Death</h3><p>Returned to the Philippines in 1896, arrested and imprisoned at Fort Santiago. In a military trial he was sentenced to death for "inciting rebellion." He was executed by firing squad at Bagumbayan on December 30, 1896.</p></div>
+        <div class="bio-detail-card"><i class="fas fa-chalkboard"></i><h3>Major Achievements</h3><ul><li>Novels Noli Me Tangere and El Filibusterismo</li><li>Founded La Liga Filipina</li><li>Annotated Morga's Sucesos de las Islas Filipinas</li><li>Designed the water system in Dapitan</li><li>Polyglot: 22 languages</li></ul></div>
+      </div>
+
+      <div class="milestone-grid">
+        <div class="milestone-item"><div class="milestone-year">1861</div><p>Birth in Calamba, Laguna</p></div>
+        <div class="milestone-item"><div class="milestone-year">1882</div><p>Secret journey to Europe</p></div>
+        <div class="milestone-item"><div class="milestone-year">1887</div><p>First novel: Noli Me Tangere</p></div>
+        <div class="milestone-item"><div class="milestone-year">1891</div><p>El Filibusterismo published in Ghent</p></div>
+        <div class="milestone-item"><div class="milestone-year">1892</div><p>Exile in Dapitan</p></div>
+        <div class="milestone-item"><div class="milestone-year">1896</div><p>Martyrdom at Bagumbayan</p></div>
+      </div>
+      <div class="partner-note" style="margin: 20px 48px 48px; background:#f5efe7;"><i class="fas fa-quote-left" style="color: var(--rust); margin-right: 12px;"></i> "He who does not love his own language is worse than a beast and a rotten fish." — José Rizal, To My Fellow Children</div>
+    </div>
+  </div>
+</section>
+
+<!-- WRITINGS, ANALYSIS, LEGACY, ARCHIVES unchanged -->
 <section id="page-writings" class="page-section"><div class="page-hero"><div class="container"><h1>The Literary Legacy</h1><p>Novels, poems, essays, and letters that ignited the Philippine Revolution.</p></div></div><div class="container"><div class="writings-grid"><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-noleme.png');"></div><div class="writing-header"><h2>Noli Me Tangere</h2><div class="writing-year">1887 • Berlin</div></div><div class="writing-body"><p>"Touch Me Not" — a searing indictment of Spanish colonial rule and the Catholic clergy. 64 chapters. Translated into 30+ languages. It remains a cornerstone of Filipino literature.</p><a class="read-link">Read full analysis →</a></div></div><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-elfili.png');"></div><div class="writing-header"><h2>El Filibusterismo</h2><div class="writing-year">1891 • Ghent</div></div><div class="writing-body"><p>"The Reign of Greed" — the darker sequel dedicated to Gomburza. Simoun plots a violent revolution, raising profound questions about justice and sacrifice.</p><a class="read-link">Explore chapter summaries →</a></div></div><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-adios.png');"></div><div class="writing-header"><h2>Mi Último Adiós</h2><div class="writing-year">1896 • Fort Santiago</div></div><div class="writing-body"><p>"My Last Farewell" — written on the eve of his execution, this 14-stanza poem became the anthem of Filipino patriotism.</p><a class="read-link">Read the poem →</a></div></div><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-youth.png');"></div><div class="writing-header"><h2>To the Filipino Youth</h2><div class="writing-year">1879 • Manila</div></div><div class="writing-body"><p>"A la juventud filipina" — Rizal's prize-winning poem that proclaimed the youth as the hope of the fatherland.</p><a class="read-link">Read full text →</a></div></div><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-hence.png');"></div><div class="writing-header"><h2>The Philippines A Century Hence</h2><div class="writing-year">1889 • London</div></div><div class="writing-body"><p>"Filipinas dentro de cien años" — a prophetic essay predicting the decline of Spanish rule and the rise of American influence.</p><a class="read-link">Read the essay →</a></div></div><div class="writing-card"><div class="writing-img" style="background-image: url('images/rizal-morga.png');"></div><div class="writing-header"><h2>Annotations to Morga</h2><div class="writing-year">1890 • Paris</div></div><div class="writing-body"><p>Rizal annotated Antonio de Morga's "Sucesos" to prove that Filipinos had a rich civilization before colonization.</p><a class="read-link">Discover the annotations →</a></div></div></div></div></section>
 
-<!-- ANALYSIS, LEGACY, ARCHIVES -->
 <section id="page-analysis" class="page-section"><div class="page-hero"><div class="container"><h1>Critical Analysis</h1><p>Deconstructing Rizal's ideologies, literary techniques, and revolutionary impact.</p></div></div><div class="container"><div class="analysis-grid"><div class="main-article"><h2>Nationalism Without Violence: Rizal's Paradox</h2><p>Unlike contemporaries who advocated armed revolution, Rizal believed in the power of education, civic engagement, and intellectual awakening. His novels were not calls to arms but mirrors reflecting colonial hypocrisy.</p><h2>The Literary Architecture of Noli Me Tangere</h2><p>Rizal masterfully employed European realism to depict Philippine society. Characters like Padre Dámaso and Sisa become archetypes—the abusive friar, the idealistic reformist, the suffering mother.</p><h2>Rizal's Critique of Religion vs. Faith</h2><p>A recurring theme: Rizal distinguished between the Catholic Church as an institution and spiritual faith. His excommunication did not signal atheism but a rejection of clerical authority.</p><div class="knowledge-box"><h3>Key Analytical Themes</h3><p>• Colonial Mentality & National Identity<br>• Women in Rizal: Maria Clara as victim vs. empowerment<br>• The retraction controversy<br>• Rizal's masonic influences and European liberalism</p></div></div><div class="sidebar-analysis"><h3>Scholarly Essays</h3><ul class="essay-list"><li><a>The Noli-Fili Dialectic: Reform vs. Revolution</a><span class="essay-author">Dr. Leticia Ramos-Shah</span></li><li><a>Rizal's Political Philosophy in 6 Letters</a><span class="essay-author">Philippine Quarterly, 2024</span></li><li><a>Why Rizal Chose Pacifism (And Why It Worked)</a><span class="essay-author">Comparative Colonial Studies</span></li><li><a>The Indolence of the Filipino: A Postcolonial Reading</a><span class="essay-author">Decolonizing History Journal</span></li></ul></div></div></div></section>
 
-<section id="page-legacy" class="page-section"><div class="page-hero"><div class="container"><h1>An Immortal Legacy</h1><p>How one man's sacrifice shaped the destiny of a nation.</p></div></div><div class="container"><div class="legacy-grid">
-  <div class="legacy-card"><h3>National Hero Status</h3><p>Proclaimed the foremost national hero of the Philippines. December 30 is Rizal Day.</p></div>
-  <div class="legacy-card"><h3>Rizal Law (RA 1425)</h3><p>Mandates the teaching of Rizal's life, works, and writings in all Philippine schools.</p></div>
-  <div class="legacy-card"><h3>Global Monuments</h3><p>Monuments in Madrid, Tokyo, San Diego honor his memory. UNESCO recognizes his literary contributions.</p></div>
-  <div class="legacy-card"><h3>Rizal Shrines & Museums</h3><p>National shrines in Calamba, Dapitan, Fort Santiago, and Luneta Park preserve his memory.</p></div>
-</div>
-<div class="floating-quote"><p style="font-size: 1.8rem; font-family: 'Cormorant Garamond', serif;">"Rizal didn't just write about freedom — he gave the Filipino people permission to imagine a nation."</p><p>— National Artist F. Sionil José</p></div>
-<div class="monuments-map"><i class="fas fa-map-marker-alt" style="color: var(--rust); margin-right: 12px;"></i> <strong>Global Rizal Monuments:</strong> Madrid (Spain), Tokyo (Japan), San Diego (USA), Singapore, Jakarta, and Mexico City. Each stands as a testament to his worldwide inspiration.</div>
-</div></section>
+<section id="page-legacy" class="page-section"><div class="page-hero"><div class="container"><h1>An Immortal Legacy</h1><p>How one man's sacrifice shaped the destiny of a nation.</p></div></div><div class="container"><div class="legacy-grid"><div class="legacy-card"><h3>National Hero Status</h3><p>Proclaimed the foremost national hero of the Philippines. December 30 is Rizal Day.</p></div><div class="legacy-card"><h3>Rizal Law (RA 1425)</h3><p>Mandates the teaching of Rizal's life, works, and writings in all Philippine schools.</p></div><div class="legacy-card"><h3>Global Monuments</h3><p>Monuments in Madrid, Tokyo, San Diego honor his memory. UNESCO recognizes his literary contributions.</p></div><div class="legacy-card"><h3>Rizal Shrines & Museums</h3><p>National shrines in Calamba, Dapitan, Fort Santiago, and Luneta Park preserve his memory.</p></div></div><div class="floating-quote"><p style="font-size: 1.8rem; font-family: 'Cormorant Garamond', serif;">"Rizal didn't just write about freedom — he gave the Filipino people permission to imagine a nation."</p><p>— National Artist F. Sionil José</p></div><div class="monuments-map"><i class="fas fa-map-marker-alt" style="color: var(--rust); margin-right: 12px;"></i> <strong>Global Rizal Monuments:</strong> Madrid (Spain), Tokyo (Japan), San Diego (USA), Singapore, Jakarta, and Mexico City. Each stands as a testament to his worldwide inspiration.</div></div></section>
 
 <section id="page-archives" class="page-section"><div class="page-hero"><div class="container"><h1>Digital Archives</h1><p>Original manuscripts, intimate letters, rare photographs, and official documents from Rizal's life.</p></div></div><div class="container"><div class="archive-enhanced"><div class="archive-grid"><div class="archive-item"><div class="archive-date">December 29, 1896</div><h3>Mi Último Adiós Manuscript</h3><p>Rizal's farewell poem written on the eve of his execution. 14 stanzas in Spanish.</p><a class="read-link">View scanned document →</a></div><div class="archive-item"><div class="archive-date">June 20, 1892</div><h3>Letter to Ferdinand Blumentritt</h3><p>Describes his return to the Philippines and concerns about persecution.</p><a class="read-link">Read transcription →</a></div><div class="archive-item"><div class="archive-date">December 26, 1896</div><h3>Trial Transcripts</h3><p>Official military court records from Rizal's sham trial.</p><a class="read-link">Access PDF →</a></div><div class="archive-item"><div class="archive-date">1889-1895</div><h3>La Solidaridad Archives</h3><p>Complete collection of Rizal's essays including "The Indolence of the Filipino."</p><a class="read-link">Browse issues →</a></div></div><div class="partner-note"><p>The digital archives are updated in partnership with the National Historical Commission of the Philippines, the Rizal Shrine Library, and the Biblioteca Nacional de España.</p></div></div></div></section>
 
-<footer class="site-footer"><div class="container"><div class="footer-flex"><div class="footer-copyright">© 2025 José Rizal Heritage Project<br>Preserving the intellectual legacy of the Philippine national hero.</div><div class="footer-links" style="display: flex; gap: 24px;"><a style="color:#e2bc8c; text-decoration:none;">About</a><a style="color:#e2bc8c; text-decoration:none;">Twitter</a><a style="color:#e2bc8c; text-decoration:none;">Facebook</a></div></div><div style="margin-top: 36px; font-size: 0.7rem; text-align: center; border-top: 1px solid #3f3328; padding-top: 28px;">“Ang hindi magmahal sa sariling wika ay higit pa sa hayop at malansang isda.” — Rizal</div></div></footer>
+<footer class="site-footer"><div class="container"><div class="footer-flex"><div class="footer-copyright">© 2025 José Rizal Heritage Project<br>Preserving the intellectual legacy of the Philippine national hero.</div><div class="footer-links" style="display: flex; gap: 24px;"><a style="color:#e2bc8c; text-decoration:none;">About</a><a style="color:#e2bc8c; text-decoration:none;">Twitter</a><a style="color:#e2bc8c; text-decoration:none;">Facebook</a></div></div><div style="margin-top: 36px; font-size: 0.7rem; text-align: center; border-top: 1px solid #3f3328; padding-top: 28px;">“He who does not love his own language is worse than a beast and a rotten fish.” — Rizal</div></div></footer>
 
 <script>
-  const pages = ['home', 'life', 'writings', 'analysis', 'legacy', 'archives'];
-  const sections = { home: document.getElementById('page-home'), life: document.getElementById('page-life'), writings: document.getElementById('page-writings'), analysis: document.getElementById('page-analysis'), legacy: document.getElementById('page-legacy'), archives: document.getElementById('page-archives') };
-  function showPage(pageId) { for (let p of pages) sections[p].classList.remove('active-section'); sections[pageId].classList.add('active-section'); document.querySelectorAll('.nav-link').forEach(link => { link.classList.remove('active-page'); if(link.getAttribute('data-page') === pageId) link.classList.add('active-page'); }); window.scrollTo({ top: 0, behavior: 'smooth' }); }
-  document.querySelectorAll('.nav-link').forEach(link => { link.addEventListener('click', (e) => { e.preventDefault(); showPage(link.getAttribute('data-page')); }); });
+  const pages = ['home', 'life', 'biography', 'writings', 'analysis', 'legacy', 'archives'];
+  const sections = {
+    home: document.getElementById('page-home'),
+    life: document.getElementById('page-life'),
+    biography: document.getElementById('page-biography'),
+    writings: document.getElementById('page-writings'),
+    analysis: document.getElementById('page-analysis'),
+    legacy: document.getElementById('page-legacy'),
+    archives: document.getElementById('page-archives')
+  };
+  function showPage(pageId) {
+    for (let p of pages) sections[p].classList.remove('active-section');
+    sections[pageId].classList.add('active-section');
+    document.querySelectorAll('.nav-link').forEach(link => {
+      link.classList.remove('active-page');
+      if(link.getAttribute('data-page') === pageId) link.classList.add('active-page');
+    });
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+  document.querySelectorAll('.nav-link').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      showPage(link.getAttribute('data-page'));
+    });
+  });
   document.querySelectorAll('.read-link').forEach(el => el.addEventListener('click', e => e.preventDefault()));
   showPage('home');
 </script>
